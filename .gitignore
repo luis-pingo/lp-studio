@@ -1,0 +1,8 @@
+# No se versiona: referencias de terceros, borradores y salidas de pruebas
+IMGENES REFERENCIALES/
+scratch/
+study/
+node_modules/
+*.log
+.DS_Store
+Thumbs.db

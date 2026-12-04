@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LP Studio · Flyers con marca real</title>
+<meta name="description" content="Genera flyers y publicaciones con tu logo, colores y teléfonos exactos. 100 % en tu navegador, sin servidor y sin costo.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="theme-color" content="#f5f2eb">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<script>
+/* Manito de biblioteca: se crea y se mueve antes que nada, sin esperar al resto de la app */
+(function(){
+  try{if(localStorage.getItem('lp-theme')==='dark')document.body.classList.add('lights-off')}catch(e){}
+  if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+  var d=document.createElement('div');d.className='dotcur';d.innerHTML='<svg class="h-point" viewBox="0 0 32 32"><g transform="translate(3.3 0)" fill="#f3cfa6" stroke="#111315" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M10.5 2.5c1.1 0 2 .9 2 2V13l.6-.1c1-.2 2 .3 2.4 1.2.6-.4 1.5-.5 2.3 0 .5.3.9.8 1.1 1.3.7-.3 1.6-.2 2.2.4.6.5.9 1.3.9 2.1V22c0 4-3 7-7 7h-2.5c-2.3 0-4.4-1.2-5.6-3.1l-3.5-6c-.5-.9-.2-2 .7-2.5.8-.4 1.7-.2 2.3.4L8 20V4.5c0-1.1.9-2 2.5-2z"/><path d="M15.4 14.5v5M19 15.8v4.2" fill="none" stroke-width="1.2"/></g></svg><svg class="h-open" viewBox="0 0 32 32"><g fill="#f3cfa6" stroke="#111315" stroke-width="1.5" stroke-linejoin="round"><rect x="7.5" y="5.5" width="4.2" height="15" rx="2.1"/><rect x="12.2" y="3" width="4.2" height="17" rx="2.1"/><rect x="16.9" y="4.5" width="4.2" height="16" rx="2.1"/><rect x="21.4" y="8" width="4" height="13" rx="2"/><rect x="2.5" y="15" width="4.2" height="11" rx="2.1" transform="rotate(-32 4.6 20)"/><path d="M7.5 17h17.9v4.5c0 4.2-3.4 7.5-7.6 7.5h-2.7c-4.2 0-7.6-3.3-7.6-7.5z"/></g></svg>';document.body.appendChild(d);
+  addEventListener('pointerdown',function(){d.classList.add('grab')});addEventListener('pointerup',function(){d.classList.remove('grab')});
+  addEventListener('mousemove',function(e){
+    var t=e.target,c=t.closest&&t.closest('#vCatalog,#vHome')&&!t.closest('input');
+    document.body.classList.toggle('cat-cur',!!c);d.classList.toggle('on',!!c);
+    d.classList.toggle('big',!!c&&!!t.closest('.card,.book,.album-all,.album-more,.chip,.btn,.date,.kq'));
+    d.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)';
+  },{passive:true});
+  document.addEventListener('mouseleave',function(){d.classList.remove('on')});
+})();
+</script>
+<header class="top site-header" id="siteHeader">
+  <a class="brand" href="#" data-go="catalog" aria-label="LP Studio, ir al inicio">
+    <svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true"><path class="bm-bg" d="M15 3H33A12 12 0 0 1 45 15V33A12 12 0 0 1 33 45H15A12 12 0 0 1 3 33V15A12 12 0 0 1 15 3Z"/><path class="bm-s" d="M15 13V33H25"/><path class="bm-s" d="M28 33V13H31.5Q38 13 38 19.5Q38 26 31.5 26H28"/><rect class="bm-cur" x="33" y="34.5" width="7" height="3.6" rx="1"/></svg>
+    <span class="brand__word"><b>STUDIO</b></span>
+  </a>
+  <div class="head-right">
+    <nav class="topnav text-mono" id="topnav" aria-label="Secciones">
+      <button type="button" data-nav="home">Inicio</button>
+      <button type="button" data-nav="ads">Publicidad</button>
+      <button type="button" data-nav="ssoma">Señalización</button>
+      <button type="button" data-nav="all">Plantillas</button>
+    </nav>
+    <span class="head-clock text-mono"><span class="pulse"></span>100&nbsp;% en tu navegador · $0</span>
+  <button class="hlamp" id="themeBtn" type="button" aria-pressed="false" title="Jala la cuerda: apagar la luz" aria-label="Encender o apagar la luz">
+    <svg viewBox="0 0 48 74" width="48" height="74" aria-hidden="true">
+      <defs>
+        <linearGradient id="hlCone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".75"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></linearGradient>
+        <linearGradient id="hlDome" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e8483a"/><stop offset=".55" stop-color="#d6281c"/><stop offset="1" stop-color="#8f1d14"/></linearGradient>
+      </defs>
+      <polygon class="hl-cone" points="10,38 38,38 56,74 -8,74" fill="url(#hlCone)"/>
+      <line x1="22" y1="0" x2="22" y2="14" stroke="#111315" stroke-width="1.6"/>
+      <rect x="19.5" y="11" width="5" height="5" rx="1" fill="#6b5a2a"/>
+      <path class="hl-dome" d="M5 36 C5 24 13 15 22 15 C31 15 39 24 39 36 Z" fill="url(#hlDome)"/>
+      <path d="M10 31 C11 25 15 20 20 18" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6" stroke-linecap="round"/>
+      <ellipse cx="22" cy="36" rx="17" ry="3" fill="#6e130c"/>
+      <circle class="hl-bulb" cx="22" cy="37" r="4.2"/>
+      <g class="hl-pull"><line x1="35" y1="37" x2="35" y2="58" stroke="#c9a227" stroke-width="1.4" stroke-dasharray="1.6 1.6"/><rect x="32.6" y="58" width="4.8" height="9" rx="2.4" fill="#c9a227"/></g>
+    </svg>
+  </button>
+    <button class="btn ghost" id="btnAi" type="button">Conectar IA</button>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navDrawer"><i></i><i></i><i></i></button>
+  </div>
+</header>
+<div class="nav-drawer" id="navDrawer" hidden>
+  <div class="nav-drawer__top">
+    <span class="text-mono">LP Studio · Menú</span>
+    <button class="nav-close" id="navClose" type="button" aria-label="Cerrar menú">✕</button>
+  </div>
+  <nav class="nav-drawer__links" aria-label="Navegación móvil">
+    <button type="button" data-nav="home"><b class="text-mono">01</b><span>Inicio</span></button>
+    <button type="button" data-nav="ads"><b class="text-mono">02</b><span>Publicidad</span></button>
+    <button type="button" data-nav="ssoma"><b class="text-mono">03</b><span>Señalización</span></button>
+    <button type="button" data-nav="all"><b class="text-mono">04</b><span>Plantillas</span></button>
+  </nav>
+  <div class="nav-drawer__foot">
+    <button class="btn ghost" id="navDrawerAi" type="button">Conectar IA</button>
+    <span class="text-mono">100 % en tu navegador · $0</span>
+  </div>
+</div>
+
+<main>
+  <section id="vHome">
+    <div class="sky" aria-hidden="true"><i class="sun"></i><i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i></div>
+    <canvas class="rain" id="rain" aria-hidden="true"></canvas>
+    <div class="flash" id="flash" aria-hidden="true"><svg class="bolt" viewBox="0 0 60 200" preserveAspectRatio="none"><polyline points="34,0 22,62 38,66 14,128 30,132 8,200" fill="none" stroke="#eef4ff" stroke-width="4.5" stroke-linejoin="round"/></svg></div>
+    <div class="hero">
+      <p class="mono">LP Studio · Inicio</p>
+      <h1>¿Qué necesitas<br><em>hoy?</em></h1>
+      <p class="lead">Elige un quiosco. Si quieres publicidad, sube tu logo y tus fotos y te armamos las piezas con tu marca. Si necesitas carteles de seguridad, entra a SSOMA.</p>
+    </div>
+    <div class="town"><div class="city" id="city" aria-hidden="true"></div><div class="street" id="street"></div></div>
+    <div class="road" aria-hidden="true"><span></span></div>
+    <p class="street-note"><button class="btn ghost" id="homeBlank" type="button">+ Empezar con un lienzo en blanco</button></p>
+  </section>
+
+  <section id="vCampaign" hidden>
+    <div class="bar"><button class="btn ghost" id="cpBack" type="button">← Inicio</button><h2>Tu publicidad con tu marca</h2></div>
+    <div class="cp">
+      <form class="cp-form" id="cpForm" autocomplete="off">
+        <p class="mono">1 · Tipo de campaña</p>
+        <div class="chips cp-kind" id="cpKind"></div>
+        <p class="cp-kindnote mono" id="cpKindNote"></p>
+        <label class="cp-usebrand" id="cpUseBrandWrap" hidden><input type="checkbox" id="cpUseBrand"> Usar los colores de mi marca en vez de los de la festividad</label>
+        <p class="mono">2 · Tu negocio</p>
+        <label>Nombre del negocio<input id="cpName" placeholder="Ej.: Pollería Don Pepe"></label>
+        <label>Eslogan (opcional)<input id="cpSlogan" placeholder="Ej.: El sabor de siempre"></label>
+        <label>WhatsApp / teléfono<input id="cpPhone" inputmode="tel" placeholder="999 000 000"></label>
+        <p class="mono">3 · Rubro</p>
+        <div class="chips" id="cpSector"></div>
+        <label>Dirección o zona (opcional)<input id="cpAddress" placeholder="Ej.: Av. Principal 123, Huaral"></label>
+        <label>Oferta destacada (opcional)<input id="cpOffer" placeholder="Ej.: 2x1 en hamburguesas"></label>
+        <p class="mono">4 · Tu marca</p>
+        <div class="cp-up"><button type="button" class="btn" id="cpLogoBtn">Subir logo</button><input type="file" id="cpLogo" accept="image/*" hidden><span id="cpLogoPrev" class="cp-logo"></span><span class="mono" id="cpLogoName">Sin logo</span></div>
+        <div class="cp-colors"><label>Principal<input type="color" id="cpC1" value="#d6281c"></label><label>Acento<input type="color" id="cpC2" value="#eab308"></label><button type="button" class="btn ghost" id="cpAuto">Tomar del logo</button></div>
+        <p class="mono">5 · Fotos de tu negocio (hasta 6)</p>
+        <div class="cp-up"><button type="button" class="btn" id="cpPhotosBtn">Subir fotos</button><input type="file" id="cpPhotos" accept="image/*" multiple hidden><span class="mono" id="cpPhotosName">Sin fotos</span></div>
+        <div class="cp-thumbs" id="cpThumbs" title="Clic en una foto para quitarla"></div>
+        <button class="btn solid cp-go" id="cpGo" type="submit">Generar mi publicidad →</button>
+        <p class="mono cp-priv">Todo se procesa en tu navegador. Nada se sube a ningún servidor.</p>
+      </form>
+      <div class="cp-out" id="cpOut">
+        <div class="cp-bar" id="cpBar" hidden><span class="mono" id="cpCount"></span><button class="btn" id="cpMore" type="button">+ Más modelos</button><button class="btn solid" id="cpZip" type="button">Descargar todo (ZIP)</button></div>
+        <p class="cp-hint mono" id="cpHint" hidden></p>
+        <div class="cp-prof" id="cpProf" hidden></div>
+        <div class="chips cp-filter" id="cpFilter" hidden></div><div class="cp-grid" id="cpGrid"></div>
+        <p class="cp-empty" id="cpEmpty">Completa los datos y pulsa <b>Generar</b>: verás aquí tus piezas, listas para editar o descargar. Los textos son borradores: ajústalos en el editor.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="vCatalog" hidden>
+    <nav class="crumbs" id="crumbs" aria-label="Ruta"></nav>
+    <div class="hero hero--sso" id="heroSso" hidden>
+      <p class="mono">Señalización · SSOMA</p>
+      <h1>Carteles de seguridad,<br><em>listos para imprimir.</em></h1>
+      <p class="lead">Pictogramas oficiales ISO 7010 e ISO 7001, rombo NFPA 704 y pictogramas SGA. Elige un libro, abre el cartel, cambia el texto y descarga en A3. Antes de imprimir, confirma los datos con tu área de SSOMA y la norma vigente.</p>
+    </div>
+    <div class="hero">
+      <p class="mono">01 · Catálogo</p>
+      <h1>Flyers con tu marca,<br><em>sin que nada se deforme.</em></h1>
+      <p><button class="btn solid" id="btnBlank" type="button">+ Empezar con un lienzo en blanco</button></p>
+      <p class="lead">Elige un caso, cambia el texto y descarga el PNG. El logo, los colores y los teléfonos se dibujan con exactitud; nunca los inventa una IA.</p>
+    </div>
+    <div class="dates" id="dates"></div>
+    <div class="filters">
+      <div class="chips" id="fFormat"></div>
+      <div class="chips" id="fRubro"></div>
+      <input id="fSearch" type="search" placeholder="Buscar: madre, promo, receta…" aria-label="Buscar">
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="vEditor" hidden>
+    <div class="bar">
+      <button class="btn ghost" id="btnBack" type="button">← Volver al catálogo</button>
+      <h2 id="edTitle"></h2>
+      <button class="btn ghost" id="btnUndo" type="button" title="Deshacer (Ctrl+Z)" disabled>↶ Deshacer</button>
+      <button class="btn ghost" id="btnRedo" type="button" title="Rehacer (Ctrl+Y)" disabled>↷ Rehacer</button>
+      <button class="btn ghost" id="btnTogglePanel" type="button" title="Ocultar o mostrar panel de edición">◨ Ocultar panel</button>
+      <button class="btn solid" id="btnDl" type="button">⬇ Descargar PNG <small id="dlDim"></small></button>
+    </div>
+    <div class="ed">
+      <aside class="ctx" id="ctx" aria-label="Herramientas del elemento"></aside>
+      <div class="stage"><div class="frame" id="frame"><div id="preview" role="img" aria-label="Vista previa del diseño"></div></div>
+        <div class="slides" id="slides"></div>
+        <div class="tbar" id="tbar" hidden>
+          <span class="mono">Elemento:</span> <b id="tbName"></b>
+          <button class="btn solid" id="tbChangeImg" type="button" title="Subir o cambiar esta imagen" hidden>📷 Cambiar foto</button>
+          <button class="btn ghost" id="tbMinus" type="button" title="Más pequeño">A−</button>
+          <button class="btn ghost" id="tbPlus" type="button" title="Más grande">A+</button>
+          <button class="btn ghost" id="tbBold" type="button" title="Negrita"><b>B</b></button>
+          <button class="btn ghost" id="tbItalic" type="button" title="Cursiva"><i>I</i></button>
+          <button class="btn ghost" id="tbUnderline" type="button" title="Subrayar"><u>U</u></button>
+          <input type="color" id="tbColor" title="Color" value="#ffffff">
+          <button class="btn ghost" id="tbEdit" type="button" title="Editar texto directamente">✎ Editar texto</button>
+          <span class="tbfx" id="tbFx" hidden><label>Desenfoque <input type="range" id="tbBlur" min="0" max="30" value="0"></label><label>Opacidad <input type="range" id="tbOp" min="5" max="100" value="100"></label><label class="chk"><input type="checkbox" id="tbGray"> B/N</label></span>
+          <button class="btn ghost" id="tbFront" type="button" title="Traer al frente de todo">↑ Frente</button>
+          <button class="btn ghost" id="tbUp" type="button" title="Subir una capa">▲ Subir</button>
+          <button class="btn ghost" id="tbDown" type="button" title="Bajar una capa">▼ Bajar</button>
+          <button class="btn ghost" id="tbBack" type="button" title="Enviar al fondo de todo">↓ Fondo</button>
+          <button class="btn ghost" id="tbReset" type="button" title="Restablecer posición inicial">↺ Posición</button>
+          <button class="btn ghost" id="tbDel" type="button" title="Quitar este elemento">🗑 Quitar</button>
+        </div>
+        <div id="inPlaceBackdrop" class="in-place-backdrop" hidden></div>
+        <input type="file" id="slotPickerInput" accept="image/*" hidden>
+        <div id="inPlaceEd" class="in-place-ed" hidden>
+          <div class="in-place-header">
+            <span class="mono" id="ipTitle">Editar texto</span>
+            <button type="button" id="ipClose" class="ip-close" title="Cerrar (Esc)">✕</button>
+          </div>
+          <textarea id="ipText" rows="3" placeholder="Escribe el texto aquí..."></textarea>
+          <div class="ip-toolbar">
+            <button type="button" class="btn ghost ip-btn" data-ip-f="**" title="Negrita"><b>B</b></button>
+            <button type="button" class="btn ghost ip-btn" data-ip-f="//" title="Cursiva"><i>I</i></button>
+            <button type="button" class="btn ghost ip-btn" data-ip-f="__" title="Subrayar"><u>U</u></button>
+            <button type="button" class="btn ghost ip-btn" data-ip-f="*" title="Color de acento">Color</button>
+            <button type="button" class="btn ghost ip-btn" data-ip-f="==" title="Resaltar">Resaltar</button>
+            <button type="button" class="btn solid ip-btn-ok" id="ipOk">✓ Guardar cambios</button>
+          </div>
+        </div>
+        <div class="props" id="props" hidden>
+          <select id="pFont"><option value="Archivo">Archivo</option><option value="Barlow Condensed">Condensada</option><option value="Playfair Display">Serif</option></select>
+          <button class="btn ghost" id="pBold" type="button"><b>B</b></button><button class="btn ghost" id="pItalic" type="button"><i>I</i></button>
+          <label>Giro <input type="range" id="pRot" min="-180" max="180"></label><label>Opacidad <input type="range" id="pOp" min="10" max="100"></label>
+          <label><input type="checkbox" id="pBgOn"> Fondo <input type="color" id="pBg"></label><label><input type="checkbox" id="pStrokeOn"> Contorno <input type="color" id="pStroke"></label>
+          <button class="btn ghost" id="pDup" type="button">Duplicar</button>
+        </div>
+        <p class="mono hint">Arrastra cualquier elemento para moverlo · Arrastra las esquinas amarillas para redimensionarlo · Doble clic para editar texto</p><p class="mono" id="stageInfo"></p></div>
+      <aside class="panel">
+        <details open><summary><span class="mono">01</span> Plantilla y destino</summary>
+          <p class="note" style="margin-top:0">¿Para dónde es este diseño? Elige el tamaño o escribe uno propio.</p>
+          <div class="chips" id="edFormat"></div>
+          <div class="cx-two2" style="margin-top:12px"><label>Ancho (px)<input id="cuW" type="number" min="200" max="4000" value="1080"></label><label>Alto (px)<input id="cuH" type="number" min="200" max="4000" value="1350"></label></div>
+          <button class="btn ghost" id="cuApply" type="button" style="width:100%">Usar tamaño personalizado</button>
+          <details class="tplchg" style="border:0;padding:0;margin-top:12px"><summary style="padding:8px 0;font-size:13px">Cambiar de plantilla…</summary>
+            <label>Plantilla de esta lámina <small>(el contenido se conserva)</small><select id="caseSel"></select></label></details>
+        </details>
+        <details open><summary><span class="mono">02</span> Contenido</summary>
+          <div class="fmt"><span class="mono">Formato del texto seleccionado</span>
+            <button type="button" class="btn ghost" data-f="==" title="Resaltar (marcador)">Resaltar</button><button type="button" class="btn ghost" data-f="__" title="Subrayar"><u>Subrayar</u></button><button type="button" class="btn ghost" data-f="**" title="Negrita"><b>Negrita</b></button><button type="button" class="btn ghost" data-f="*" title="Color de acento">Color</button>
+            <label class="hlc">Marcador <input type="color" id="hlColor" value="#ffe600"></label></div>
+          <label>Etiqueta<textarea data-k="badge" rows="1"></textarea></label>
+          <label>Titular <small>(la última línea lleva el color de acento)</small><textarea data-k="title" rows="3"></textarea></label>
+          <label>Texto secundario<textarea data-k="body" rows="2"></textarea></label>
+          <label>Texto lateral <small>(para costados en homenajes, comunicados y afiches)</small><textarea data-k="sideText" rows="1" placeholder="Ej. PALMERAS TV · LA SEÑAL DEL ALTÍSIMO"></textarea></label>
+          <label>Puntos / beneficios <small>(uno por línea; en promo: etiqueta | nombre | detalle | precio; en menú: # Sección)</small><textarea data-k="points" rows="5"></textarea></label>
+          <label>Dato destacado <small>(número, precio o frase corta)</small><textarea data-k="big" rows="1"></textarea></label>
+          <label>Nota / dedicatoria / llamada a la acción<textarea data-k="note" rows="1"></textarea></label>
+          <p class="note">Tip: usa Subrayar, Negrita o Color para dar énfasis a cualquier parte del texto.</p>
+          <details class="txtslots" open><summary><b>Todos los textos del diseño</b> <span class="mono" id="txtSlotsCount"></span></summary><p class="note" style="margin-top:6px">Cada texto con su tipo de letra y tamaño. Edítalo aquí o haz doble clic sobre él en el diseño. <b>Enter</b> crea una línea nueva.</p><div id="txtSlots"></div></details>
+        </details>
+        <details><summary><span class="mono">03</span> Imagen / escena</summary>
+          <div class="photo-main-card">
+            <div class="photo-main-header">
+              <b>Foto principal</b>
+              <small>(PNG transparente o JPG)</small>
+            </div>
+            <div class="photo-slot-preview" id="mainPhotoSlot">
+              <div class="empty-thumb">Sin foto principal</div>
+            </div>
+            <div class="row">
+              <button class="btn ghost" id="btnUploadPhoto" type="button">📁 Cambiar foto</button>
+              <button class="btn ghost" id="btnClearPhoto" type="button">🗑 Quitar</button>
+            </div>
+            <input type="file" id="photo" accept="image/*" hidden>
+          </div>
+
+          <div class="photo-slots-section">
+            <div class="photo-main-header">
+              <b>Fotos de apoyo</b>
+              <small>(hasta 4 fotos, editables 1 a 1)</small>
+            </div>
+            <div class="photo-slot-grid" id="supportPhotoSlots"></div>
+            <div class="row">
+              <button class="btn ghost" id="btnUploadBatch" type="button">📁 Subir varias a la vez</button>
+              <button class="btn ghost" id="btnClearAllPhotos" type="button">🗑 Quitar todas</button>
+            </div>
+            <input type="file" id="photos" accept="image/*" multiple hidden>
+          </div>
+
+          <label>Ajuste de foto<select id="fitMode"><option value="blur">Difuminado + encajar</option><option value="cover">Cubrir todo</option><option value="contain">Entera sin cortar</option></select></label>
+          <div class="frm"><b>Efectos de la foto de fondo</b> <small>sutiles: bájale intensidad como en los modelos</small>
+            <label>Fundido de bordes<select id="featherSel"><option value="none">Sin fundido</option><option value="bottom">Hacia abajo</option><option value="top">Hacia arriba</option><option value="left">Hacia la izquierda</option><option value="right">Hacia la derecha</option><option value="topbottom">Arriba y abajo</option><option value="soft">Óvalo suave</option><option value="edges">Todos los bordes</option></select></label>
+            <label>Intensidad del fundido<input type="range" id="fxFade" min="6" max="95"></label>
+            <label>Desenfoque<input type="range" id="fxBlur" min="0" max="30"></label>
+            <label>Opacidad de la foto<input type="range" id="fxOp" min="5" max="100"></label>
+            <div class="two"><label>Velo (color)<input type="color" id="fxVeil" value="#ffffff"></label><label>Velo (fuerza)<input type="range" id="fxVeilOp" min="0" max="90"></label></div>
+            <label class="chk"><input type="checkbox" id="fxGray"> Blanco y negro</label>
+            <button class="btn ghost" id="fxReset" type="button">Quitar efectos</button></div>
+          <div class="frm"><b>Encuadre y tamaño</b> <small>arrastra esquinas en pantalla o usa estos controles</small>
+            <label>Zoom<input type="range" id="posZ" min="100" max="300"></label>
+            <div class="two"><label>Horizontal<input type="range" id="posX" min="0" max="100"></label><label>Vertical<input type="range" id="posY" min="0" max="100"></label></div>
+            <label>Oscurecer foto <small>(para que el texto se lea)</small><input type="range" id="tint" min="0" max="85"></label>
+            <button class="btn ghost" id="btnCenter" type="button">Centrar</button></div>
+          <label>Fondo <small>(si no hay foto)</small><select id="bgSel"></select></label>
+          <div class="two"><label>Color 1<input type="color" id="bgA"></label><label>Color 2 <small>(degradé)</small><input type="color" id="bgB"></label></div>
+          <div class="row"><button class="btn ghost" id="btnRemoveBg" type="button" title="Descarga un modelo (~40 MB) desde internet la primera vez">Quitar fondo de la foto</button></div>
+          <div class="row"><button class="btn ghost" id="btnAiCopy" type="button">✨ Sugerir texto (IA)</button><button class="btn ghost" id="btnAiImg" type="button">✨ Generar escena (IA)</button></div>
+          <p class="note" id="sampleNote" hidden>Las imágenes que ves son de ejemplo. Sube la tuya en "Foto propia" y las reemplaza.</p>
+          <p class="note" id="aiNote"></p>
+        </details>
+        <details><summary><span class="mono">04</span> Elementos</summary>
+          <p class="note">Añade lo que quieras y arrástralo en la vista previa. Con un elemento seleccionado puedes cambiar su tamaño arrastrando sus esquinas o moverlo de capa.</p>
+          <div class="row">
+            <button class="btn ghost" id="addText" type="button">+ Texto</button>
+            <button class="btn ghost" id="addImgBtn" type="button">+ Imagen / logo</button>
+            <button class="btn ghost" id="addRibbon" type="button">+ Lazo de luto</button>
+            <button class="btn ghost" id="addRect" type="button">+ Rectángulo</button>
+            <button class="btn ghost" id="addCirc" type="button">+ Círculo</button>
+            <button class="btn ghost" id="addLine" type="button">+ Línea</button>
+          </div>
+          <label>Más figuras e iconos<select id="addMore"><option value="">Elegir y añadir…</option><option value="mourning">🎗 Lazo negro de luto</option><option value="dove">🕊 Paloma de la paz</option><option value="rasgado">Franja de papel rasgado</option><option value="pincel">Trazo de pincel</option><option value="cristal">Cristal esmerilado (rect.)</option><option value="cristalC">Cristal esmerilado (círculo)</option><option value="highlight">Resaltador libre (sobre foto o documento)</option><option value="underline">Subrayado libre</option><option value="triangle">▲ Triángulo</option><option value="star">★ Estrella</option><option value="arrow">➜ Flecha</option><option value="icon:calendar">Icono: calendario</option><option value="icon:pin">Icono: ubicación</option><option value="icon:clock">Icono: reloj</option><option value="icon:check">Icono: check</option><option value="icon:warn">Icono: alerta</option><option value="icon:flame">Icono: fuego</option><option value="icon:drop">Icono: gota</option><option value="icon:mountain">Icono: montaña</option><option value="icon:id">Icono: DNI</option></select></label>
+          <input type="file" id="addImg" accept="image/*" hidden>
+          <input type="file" id="fillImg" accept="image/*" hidden>
+          <button class="btn ghost" id="btnRestore" type="button">Restaurar elementos quitados</button>
+        </details>
+        <details><summary><span class="mono">05</span> Marca de agua</summary>
+          <p class="note">Pon tu logo (o el nombre) de fondo sobre la foto, como hacen muchos medios.</p>
+          <label>Modo<select id="wmMode"><option value="off">Sin marca de agua</option><option value="mosaico">Repetida en mosaico</option><option value="centro">Una grande al centro</option><option value="esquina">En una esquina</option></select></label>
+          <label>Color<select id="wmTone"><option value="original">Colores originales</option><option value="blanco">Blanco</option><option value="oscuro">Oscuro</option></select></label>
+          <label>Opacidad<input type="range" id="wmOp" min="3" max="60"></label>
+          <label>Tamaño<input type="range" id="wmSize" min="8" max="70"></label>
+          <label>Otra imagen <small>(si no, usa el logo de la marca)</small><input type="file" id="wmFile" accept="image/*"></label>
+        </details>
+        <details><summary><span class="mono">06</span> Identidad de marca</summary>
+          <label>Nombre<input data-b="name"></label>
+          <label>Eslogan / hashtag<input data-b="slogan"></label>
+          <div class="two"><label>Teléfono / WhatsApp 1<input data-b="phone1" inputmode="tel"></label><label>Teléfono 2<input data-b="phone2" inputmode="tel"></label></div>
+          <label>Estilo del pie de marca<select id="footSel"></select></label>
+          <label>Paletas rápidas<div class="pals" id="palettes"></div></label>
+          <label>Logo (PNG)<input type="file" id="logo" accept="image/*"></label>
+          <label>Estilo del logo<select id="logoStyle"><option value="caja">Con caja</option><option value="libre">Sin borde (solo el logo)</option><option value="circulo">Circular</option></select></label>
+          <div class="two"><label>Color primario<input type="color" data-b="primary"></label><label>Color de acento<input type="color" data-b="accent"></label></div>
+          <p class="note" id="contrastNote"></p>
+          <button class="btn ghost" id="btnResetBrand" type="button">Restablecer marca</button>
+        </details>
+      </aside>
+    </div>
+  </section>
+</main>
+<footer class="site-footer" id="siteFooter">
+  <div class="foot-grid">
+    <a class="foot-logo brand" href="#" data-go="catalog" aria-label="LP Studio, ir al inicio">
+      <svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true"><path class="bm-bg" d="M15 3H33A12 12 0 0 1 45 15V33A12 12 0 0 1 33 45H15A12 12 0 0 1 3 33V15A12 12 0 0 1 15 3Z"/><path class="bm-s" d="M15 13V33H25"/><path class="bm-s" d="M28 33V13H31.5Q38 13 38 19.5Q38 26 31.5 26H28"/><rect class="bm-cur" x="33" y="34.5" width="7" height="3.6" rx="1"/></svg>
+      <span class="brand__word"><b>STUDIO</b></span>
+    </a>
+    <div class="foot-mail"><p class="text-mono">LP Studio</p><span>Herramienta abierta para crear publicidad con tu marca.</span></div>
+    <ul class="foot-links text-mono">
+      <li>Proyecto abierto y comunitario.</li>
+      <li>100 % en tu navegador.</li>
+      <li>Sin servidor, sin costo.</li>
+    </ul>
+  </div>
+  <div class="foot-base text-mono"><span>© <span id="footYear">2026</span> LP Studio</span><span>Hecho por la comunidad · Código abierto</span><a href="#" id="toTop">Volver arriba ↑</a></div>
+  <p class="foot-credit text-mono">Pictogramas de señalización: ISO 7010, ISO 7001 y SGA/GHS (Wikimedia Commons, dominio público o CC0). Verifica siempre con la norma vigente y tu área de SSOMA antes de imprimir.</p>
+</footer>
+
+<dialog id="dlgAi">
+  <form method="dialog">
+    <h3>Conectar IA (tu API key)</h3>
+    <p>Es opcional. La clave de Google Gemini se guarda <b>solo en este navegador</b> (localStorage) y se envía directo a Google; no pasa por ningún servidor de esta herramienta. Úsala para sugerir textos o generar la escena de fondo. El logo, los colores y los teléfonos siempre los dibuja la herramienta.</p>
+    <label>API key<input id="aiKey" type="password" autocomplete="off" placeholder="AIza…"></label>
+    <div class="row"><button class="btn solid" value="ok" id="aiSave">Guardar</button><button class="btn ghost" value="cancel">Cerrar</button><button class="btn ghost" type="button" id="aiForget">Borrar clave</button></div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

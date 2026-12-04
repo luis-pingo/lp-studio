@@ -1,0 +1,6 @@
+# Opcional: sirve el sitio estático con nginx en http://localhost:5173
+services:
+  studio:
+    image: nginx:alpine
+    ports: ["5173:80"]
+    volumes: [".:/usr/share/nginx/html:ro"]

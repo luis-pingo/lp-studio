@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LP Studio — Casos de Negocio y Generador de Piezas</title>
+  <style>
+    :root {
+      --paper: #f5f2eb;
+      --paper-2: #ebe6da;
+      --ink: #111315;
+      --ink-muted: #57534e;
+      --line: #d6d0c4;
+      --dark: #0d1017;
+      --red: #d6281c;
+      --gold: #eab308;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-image: linear-gradient(to right, rgba(17, 19, 21, 0.04) 1px, transparent 1px);
+      background-size: 160px 100%;
+    }
+
+    header {
+      background: rgba(245, 242, 235, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+      padding: 14px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .lp-badge {
+      width: 36px;
+      height: 36px;
+      background: var(--red);
+      color: var(--paper);
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 0.95rem;
+      letter-spacing: -0.04em;
+    }
+
+    .brand-lockup .names { line-height: 0.96; }
+    .brand-lockup .top-name { font-weight: 900; font-size: 1.02rem; letter-spacing: -0.02em; display: block; }
+    .brand-lockup .sub-name { font-weight: 800; font-size: 0.92rem; color: var(--red); letter-spacing: 0.02em; display: block; }
+
+    .mono-meta {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: var(--ink);
+      color: var(--paper);
+      border: 1px solid var(--ink);
+      border-radius: 6px;
+      padding: 9px 15px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background 0.14s ease, color 0.14s ease, transform 0.12s ease;
+    }
+
+    .btn:hover {
+      background: var(--red);
+      border-color: var(--red);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--ink);
+    }
+
+    .btn-outline:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .hidden { display: none !important; }
+
+    /* ================= CATÁLOGO ================= */
+    .catalog-wrap {
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 26px 28px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .hero-block {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .step-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--red);
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .hero-title {
+      font-size: clamp(1.85rem, 3.8vw, 2.95rem);
+      font-weight: 950;
+      line-height: 0.98;
+      letter-spacing: -0.035em;
+      text-transform: uppercase;
+    }
+
+    .hero-title span { color: var(--red); }
+
+    .hero-desc {
+      max-width: 470px;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .filter-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .filter-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .pill-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .pill-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.71rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-right: 4px;
+    }
+
+    .pill-btn {
+      background: var(--paper-2);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all 0.13s ease;
+    }
+
+    .pill-btn:hover { border-color: var(--ink); }
+    .pill-btn.active {
+      background: var(--red);
+      border-color: var(--red);
+      color: #ffffff;
+    }
+
+    .search-field {
+      min-width: 240px;
+      max-width: 330px;
+      flex: 1;
+      background: #ffffff;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .search-field:focus { border-color: var(--ink); }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .case-box {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .case-box:hover {
+      transform: translateY(-3px);
+      border-color: var(--ink);
+      box-shadow: 0 14px 28px rgba(17, 19, 21, 0.12);
+    }
+
+    .case-stage {
+      background: var(--dark);
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 255px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .case-stage canvas {
+      max-width: 100%;
+      max-height: 245px;
+      width: auto;
+      height: auto;
+      border-radius: 6px;
+      display: block;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .case-info {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .case-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.7rem;
+      color: var(--red);
+      font-weight: 800;
+    }
+
+    .case-heading {
+      font-size: 0.98rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-top: 2px;
+    }
+
+    .case-desc {
+      font-size: 0.77rem;
+      color: var(--ink-muted);
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
+    .format-badges {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .fmt-chip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.67rem;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--paper-2);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* ================= EDITOR ================= */
+    .editor-grid {
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 24px;
+      padding: 22px 28px 40px;
+      max-width: 1460px;
+      width: 100%;
+      margin: 0 auto;
+      flex: 1;
+    }
+
+    @media (max-width: 1040px) {
+      .editor-grid { grid-template-columns: 1fr; }
+    }
+
+    .sidebar {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      max-height: calc(100vh - 96px);
+      overflow-y: auto;
+    }
+
+    .block-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.71rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .card-group {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    label.field {
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    input[type="text"],
+    textarea,
+    select {
+      width: 100%;
+      background: #ffffff;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 0.84rem;
+      outline: none;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus,
+    select:focus { border-color: var(--ink); }
+
+    textarea { resize: vertical; min-height: 58px; line-height: 1.32; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .swatch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    input[type="color"] {
+      width: 40px;
+      height: 28px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: #ffffff;
+      cursor: pointer;
+      padding: 1px;
+    }
+
+    .stage-panel {
+      background: var(--dark);
+      color: #f8fafc;
+      border: 1px solid var(--ink);
+      border-radius: 10px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .stage-bar {
+      width: 100%;
+      max-width: 620px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.74rem;
+      color: #cbd5e1;
+    }
+
+    .stage-bar strong { color: var(--gold); }
+
+    .canvas-shell {
+      max-width: 100%;
+      max-height: 560px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.55);
+      background: #06080c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .canvas-shell canvas {
+      max-width: 100%;
+      max-height: 560px;
+      width: auto;
+      height: auto;
+      display: block;
+    }
+
+    .feedback {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      color: #15803d;
+      min-height: 16px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand-lockup">
+      <div class="lp-badge">LP</div>
+      <div class="names">
+        <span class="top-name">LP STUDIO</span>
+        <span class="sub-name">STUDIO</span>
+      </div>
+      <span class="mono-meta" style="margin-left: 8px;">· CASOS DE NEGOCIO · $0</span>
+    </div>
+
+    <div class="header-actions" id="catalogHeaderActions">
+      <span class="mono-meta" id="catalogCountLabel">0 CASOS</span>
+    </div>
+
+    <div class="header-actions hidden" id="editorHeaderActions">
+      <button type="button" class="btn btn-outline" id="btnBackToCatalog">← Casos</button>
+      <button type="button" class="btn btn-outline" id="btnClearPhoto">Quitar foto</button>
+      <button type="button" class="btn" id="btnExportPng">⬇ Descargar PNG</button>
+    </div>
+  </header>
+
+  <!-- ================= PASO 1: CATÁLOGO DE CASOS DE NEGOCIO ================= -->
+  <section class="catalog-wrap" id="catalogSection">
+    <div class="hero-block">
+      <div>
+        <span class="step-code">01 · CASOS DE NEGOCIO POR FORMATO</span>
+        <h1 class="hero-title">ELIGE EL CASO Y <span>LA COMPOSICIÓN.</span></h1>
+      </div>
+      <p class="hero-desc">
+        Cada caso resuelve una necesidad real de publicación: fechas especiales, vitrina con beneficios, producto con puntos clave, guías prácticas o urgencias del día.
+      </p>
+    </div>
+
+    <div class="filter-panel">
+      <div class="filter-line">
+        <div class="pill-row" id="platformPills">
+          <span class="pill-label">Red:</span>
+        </div>
+        <input type="text" id="searchInput" class="search-field" placeholder="Buscar caso de negocio (ej. promo, tip, fecha, producto)..." />
+      </div>
+      <div class="filter-line">
+        <div class="pill-row" id="rubroPills">
+          <span class="pill-label">Rubro:</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cards-grid" id="catalogCardsGrid"></div>
+  </section>
+
+  <!-- ================= PASO 2: EDITOR DEL CASO ELEGIDO ================= -->
+  <main class="editor-grid hidden" id="editorSection">
+    <aside class="sidebar">
+      <div>
+        <span class="block-label">Red / Tamaño de Exportación</span>
+        <div class="card-group">
+          <label class="field">
+            Formato destino
+            <select id="platformSelect"></select>
+          </label>
+        </div>
+      </div>
+
+      <div>
+        <span class="block-label">Contenido del Caso</span>
+        <div class="card-group">
+          <label class="field">
+            Etiqueta / Categoría superior
+            <input type="text" id="badgeInput" />
+          </label>
+          <label class="field">
+            Titular principal (1 línea por bloque; última línea resaltada)
+            <textarea id="headlineInput"></textarea>
+          </label>
+          <label class="field">
+            Mensaje / Texto de apoyo
+            <textarea id="subInput"></textarea>
+          </label>
+          <div class="two-col">
+            <label class="field">
+              Imagen / Foto / Ilustración
+              <input type="file" id="photoFile" accept="image/*" />
+            </label>
+            <label class="field">
+              Ajuste de imagen
+              <select id="fitSelect">
+                <option value="blur-fit">Difuminado + Encajar</option>
+                <option value="cover">Cubrir todo</option>
+                <option value="contain">Entera sin cortar</option>
+              </select>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <span class="block-label">Puntos Clave / Beneficios / Pasos</span>
+        <div class="card-group">
+          <label class="field">
+            Punto 1
+            <input type="text" id="pt1Input" />
+          </label>
+          <label class="field">
+            Punto 2
+            <input type="text" id="pt2Input" />
+          </label>
+          <label class="field">
+            Punto 3
+            <input type="text" id="pt3Input" />
+          </label>
+          <label class="field">
+            Punto 4 (opcional)
+            <input type="text" id="pt4Input" />
+          </label>
+        </div>
+      </div>
+
+      <div>
+        <span class="block-label">Marca del Negocio (Guardado local)</span>
+        <div class="card-group">
+          <label class="field">
+            Nombre del negocio / marca
+            <input type="text" id="brandInput" />
+          </label>
+          <label class="field">
+            Eslogan / Hashtag / Zona
+            <input type="text" id="taglineInput" />
+          </label>
+          <div class="two-col">
+            <label class="field">
+              Teléfono / WhatsApp 1
+              <input type="text" id="contact1Input" />
+            </label>
+            <label class="field">
+              Teléfono / WhatsApp 2
+              <input type="text" id="contact2Input" />
+            </label>
+          </div>
+          <label class="field">
+            Logo (PNG transparente ideal)
+            <input type="file" id="logoFile" accept="image/*" />
+          </label>
+          <div class="two-col">
+            <div class="swatch-row">
+              <span>Color Marca</span>
+              <input type="color" id="color1Input" />
+            </div>
+            <div class="swatch-row">
+              <span>Acento</span>
+              <input type="color" id="color2Input" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <span class="block-label">Copy con IA (Opcional · Tu Key)</span>
+        <div class="card-group">
+          <label class="field">
+            Gemini API Key
+            <input type="text" id="apiKeyInput" placeholder="AIzaSy..." />
+          </label>
+          <label class="field">
+            ¿Qué quieres publicar?
+            <input type="text" id="topicInput" placeholder="Ej: Promoción relámpago o consejo útil" />
+          </label>
+          <button type="button" class="btn btn-outline" id="btnAiCopy">✨ Generar texto con IA</button>
+          <div class="feedback" id="feedbackText"></div>
+        </div>
+      </div>
+    </aside>
+
+    <section class="stage-panel">
+      <div class="stage-bar">
+        <span id="stageTitle">CASO</span>
+        <strong id="stageDim">1080 × 1080 PX</strong>
+      </div>
+      <div class="canvas-shell">
+        <canvas id="mainCanvas" width="1080" height="1080"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const PLATFORMS = [
+      { id: "ig-fb-wa", label: "Instagram / FB / WA", short: "1:1 POST", width: 1080, height: 1080 },
+      { id: "tiktok-story", label: "TikTok / Historia", short: "9:16 VERTICAL", width: 1080, height: 1920 },
+      { id: "banner-link", label: "Portada / Banner", short: "1200×630", width: 1200, height: 630 }
+    ];
+
+    const RUBROS = [
+      "Todos",
+      "Comercio y Delivery",
+      "Efemérides y Cultura",
+      "Tips y Educación",
+      "Productos y Servicios"
+    ];
+
+    const CASES = [
+      {
+        id: "efemeride-escena",
+        num: "01",
+        name: "Efeméride / Fecha Especial",
+        desc: "Escena a sangre completa, bloques con resaltado, mensaje lateral y zócalo curvo de contacto.",
+        rubro: "Efemérides y Cultura",
+        platforms: ["ig-fb-wa", "tiktok-story"],
+        layout: "event_hero",
+        badge: "8 DE OCTUBRE",
+        headline: "COMBATE DE ANGAMOS\n¡HONOR A NUESTROS\nHÉROES NAVALES!",
+        sub: "En este día de orgullo nacional, rendimos homenaje a la valentía de nuestra historia.",
+        points: ["Identidad local", "Fecha cívica", "Saludo de marca", ""]
+      },
+      {
+        id: "lateral-beneficios",
+        num: "02",
+        name: "Panel Lateral + Beneficios",
+        desc: "Franja lateral de color de marca, titular con palabra destacada, beneficios con íconos y zócalo curvo.",
+        rubro: "Comercio y Delivery",
+        platforms: ["ig-fb-wa", "tiktok-story"],
+        layout: "side_panel_benefits",
+        badge: "CALIDAD Y CONFIANZA",
+        headline: "EL SERVICIO QUE\nTE ACOMPAÑA\nCADA DÍA",
+        sub: "Más respaldo y cercanía para tu hogar o negocio.",
+        points: ["Atención segura", "Mayor duración", "Entrega rápida", ""]
+      },
+      {
+        id: "producto-callouts",
+        num: "03",
+        name: "Producto con Puntos Clave",
+        desc: "Producto o escena protagonista con líneas guía hacia atributos clave y cierre con WhatsApp.",
+        rubro: "Productos y Servicios",
+        platforms: ["ig-fb-wa", "tiktok-story"],
+        layout: "product_callouts",
+        badge: "TU SEGURIDAD ES PRIORIDAD",
+        headline: "EL DETALLE CORRECTO\nMARCA LA\nDIFERENCIA",
+        sub: "Revisa cada característica antes de elegir.",
+        points: ["Precinto y control", "Calidad garantizada", "Atención directa", "Peso / Medida exacta"]
+      },
+      {
+        id: "guia-paso-a-paso",
+        num: "04",
+        name: "Tip / Guía / Paso a Paso",
+        desc: "Ideal para consejos prácticos, recetas, limpieza o instrucciones con pasos/ingredientes claros.",
+        rubro: "Tips y Educación",
+        platforms: ["ig-fb-wa", "tiktok-story"],
+        layout: "howto_steps",
+        badge: "CONSEJO PRÁCTICO",
+        headline: "MANTÉN TODO\nEN ÓPTIMO ESTADO\nEN POCOS PASOS",
+        sub: "Pequeños hábitos que mejoran el rendimiento diario.",
+        points: ["1. Prepara la base", "2. Aplica con calma", "3. Deja reposar", "4. Listo para usar"]
+      },
+      {
+        id: "urgencia-solucion",
+        num: "05",
+        name: "Problema Cotidiano → Solución",
+        desc: "Gancho directo sobre una situación urgente del cliente y respuesta rápida de tu negocio.",
+        rubro: "Comercio y Delivery",
+        platforms: ["ig-fb-wa", "tiktok-story"],
+        layout: "problem_solution",
+        badge: "RESPUESTA RÁPIDA",
+        headline: "¿SE ACABÓ EN PLENA\nPREPARACIÓN?\n¡NO TE PREOCUPES!",
+        sub: "Pide ahora mismo y te atendemos de inmediato sin demoras.",
+        points: ["Pedido en minutos", "Cobertura local", "Precio justo", ""]
+      },
+      {
+        id: "portada-panoramica",
+        num: "06",
+        name: "Banner / Portada Horizontal",
+        desc: "Composición panorámica para portadas de página, enlaces compartidos o anuncios horizontales.",
+        rubro: "Productos y Servicios",
+        platforms: ["banner-link", "ig-fb-wa"],
+        layout: "wide_banner",
+        badge: "PRESENTACIÓN OFICIAL",
+        headline: "SOLUCIONES DIRECTAS\nPARA TU NEGOCIO\nY TU HOGAR",
+        sub: "Calidad constante, atención cercana y canales directos de contacto.",
+        points: ["Atención directa", "Garantía real", "Cobertura local", ""]
+      }
+    ];
+
+    const state = {
+      view: "catalog",
+      filterPlatform: "Todos",
+      filterRubro: "Todos",
+      search: "",
+      caseId: "efemeride-escena",
+      platformId: "ig-fb-wa",
+      badge: "8 DE OCTUBRE",
+      headline: "COMBATE DE ANGAMOS\n¡HONOR A NUESTROS\nHÉROES NAVALES!",
+      sub: "En este día de orgullo nacional, rendimos homenaje a la valentía de nuestra historia.",
+      pt1: "Identidad local",
+      pt2: "Fecha cívica",
+      pt3: "Saludo de marca",
+      pt4: "",
+      fit: "blur-fit",
+      brand: "TU MARCA",
+      tagline: "Rápido y Precio Justo · #TuMarca",
+      contact1: "943 120 710",
+      contact2: "971 636 331",
+      color1: "#14532d",
+      color2: "#eab308",
+      apiKey: "",
+      logoImg: null,
+      photoImg: null
+    };
+
+    const mainCanvas = document.getElementById("mainCanvas");
+    const mainCtx = mainCanvas.getContext("2d");
+
+    function getPlatform(id) {
+      return PLATFORMS.find((p) => p.id === id) || PLATFORMS[0];
+    }
+
+    function getCase(id) {
+      return CASES.find((c) => c.id === id) || CASES[0];
+    }
+
+    function textOn(hex) {
+      const clean = hex.replace("#", "");
+      const n = parseInt(clean.length === 3 ? clean.split("").map((c) => c + c).join("") : clean, 16);
+      const r = (n >> 16) & 255;
+      const g = (n >> 8) & 255;
+      const b = n & 255;
+      return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.56 ? "#111315" : "#ffffff";
+    }
+
+    function saveLocal() {
+      localStorage.setItem("lp_studio_v5_brand", JSON.stringify({
+        brand: state.brand,
+        tagline: state.tagline,
+        contact1: state.contact1,
+        contact2: state.contact2,
+        color1: state.color1,
+        color2: state.color2,
+        fit: state.fit,
+        apiKey: state.apiKey
+      }));
+    }
+
+    function loadLocal() {
+      const raw = localStorage.getItem("lp_studio_v5_brand");
+      if (!raw) return;
+      try {
+        Object.assign(state, JSON.parse(raw));
+      } catch (e) {}
+    }
+
+    function drawPhoto(ctx, img, x, y, w, h, mode) {
+      if (!img) return;
+      if (mode === "cover") {
+        const ir = img.width / img.height;
+        const br = w / h;
+        let sx = 0, sy = 0, sw = img.width, sh = img.height;
+        if (ir > br) {
+          sw = img.height * br;
+          sx = (img.width - sw) / 2;
+        } else {
+          sh = img.width / br;
+          sy = (img.height - sh) / 2;
+        }
+        ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+        return;
+      }
+
+      if (mode === "blur-fit") {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(x, y, w, h);
+        ctx.clip();
+        ctx.filter = "blur(24px) brightness(0.68)";
+        drawPhoto(ctx, img, x - 24, y - 24, w + 48, h + 48, "cover");
+        ctx.restore();
+      }
+
+      const scale = Math.min(w / img.width, h / img.height);
+      const dw = img.width * scale;
+      const dh = img.height * scale;
+      ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+    }
+
+    function wrapText(ctx, text, maxW) {
+      const words = text.split(/\s+/).filter(Boolean);
+      const out = [];
+      let line = "";
+      for (const word of words) {
+        const test = line ? `${line} ${word}` : word;
+        if (ctx.measureText(test).width > maxW && line) {
+          out.push(line);
+          line = word;
+        } else {
+          line = test;
+        }
+      }
+      if (line) out.push(line);
+      return out;
+    }
+
+    // Zócalo inferior curvo con marca, eslogan y bloque de contacto a la derecha
+    function drawCurvedBrandFooter(ctx, W, H, footerH) {
+      const y0 = H - footerH;
+      const isHoriz = W > H;
+      const curveStartX = isHoriz ? Math.round(W * 0.56) : Math.round(W * 0.52);
+      const flatStartX = curveStartX + Math.round(W * 0.14);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, y0, W, footerH);
+
+      ctx.fillStyle = state.color1;
+      ctx.beginPath();
+      ctx.moveTo(curveStartX, H);
+      ctx.quadraticCurveTo(curveStartX + 45, y0 - 12, flatStartX, y0 - 12);
+      ctx.lineTo(W, y0 - 12);
+      ctx.lineTo(W, H);
+      ctx.closePath();
+      ctx.fill();
+
+      let x = Math.round(W * 0.042);
+      if (state.logoImg) {
+        const bw = Math.round(W * 0.11);
+        const bh = Math.round(footerH * 0.54);
+        const s = Math.min(bw / state.logoImg.width, bh / state.logoImg.height);
+        const lw = state.logoImg.width * s;
+        const lh = state.logoImg.height * s;
+        ctx.drawImage(state.logoImg, x + (bw - lw) / 2, y0 + 14 + (bh - lh) / 2, lw, lh);
+        x += bw + 12;
+      }
+
+      ctx.fillStyle = "#111315";
+      ctx.font = `900 ${isHoriz ? 24 : 31}px system-ui, sans-serif`;
+      ctx.textBaseline = "middle";
+      ctx.fillText(state.brand.toUpperCase(), x, y0 + footerH * 0.31, Math.max(120, curveStartX - x - 14));
+
+      ctx.fillStyle = "#475569";
+      ctx.font = `600 ${isHoriz ? 16 : 20}px system-ui, sans-serif`;
+      ctx.fillText(state.tagline, Math.round(W * 0.042), H - 28, Math.max(150, curveStartX - 50));
+
+      ctx.fillStyle = "rgba(255,255,255,0.9)";
+      ctx.font = `700 ${isHoriz ? 16 : 19}px system-ui, sans-serif`;
+      ctx.textBaseline = "top";
+      ctx.fillText("Pide el tuyo al:", flatStartX, y0 + 12, W - flatStartX - 18);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `900 ${isHoriz ? 24 : 32}px system-ui, sans-serif`;
+      ctx.fillText(state.contact1, flatStartX, y0 + 38, W - flatStartX - 18);
+
+      if (state.contact2.trim()) {
+        ctx.fillStyle = state.color2;
+        ctx.font = `800 ${isHoriz ? 21 : 27}px system-ui, sans-serif`;
+        ctx.fillText(state.contact2, flatStartX, y0 + (isHoriz ? 66 : 78), W - flatStartX - 18);
+      }
+    }
+
+    function drawDefaultBackdrop(ctx, x, y, w, h) {
+      const g = ctx.createLinearGradient(x, y, x + w, y + h);
+      g.addColorStop(0, "#1e293b");
+      g.addColorStop(0.55, "#0f172a");
+      g.addColorStop(1, state.color1);
+      ctx.fillStyle = g;
+      ctx.fillRect(x, y, w, h);
+
+      ctx.save();
+      ctx.fillStyle = "rgba(255,255,255,0.04)";
+      ctx.beginPath();
+      ctx.arc(x + w * 0.75, y + h * 0.36, Math.min(w, h) * 0.28, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function renderCaseCanvas(ctx, W, H, caseObj, override = null) {
+      const badge = override?.badge ?? state.badge;
+      const headline = override?.headline ?? state.headline;
+      const sub = override?.sub ?? state.sub;
+      const pts = override?.points ?? [state.pt1, state.pt2, state.pt3, state.pt4].map((p) => p.trim()).filter(Boolean);
+
+      const footerH = W > H ? 114 : 166;
+      const sceneH = H - footerH;
+      const lines = headline.split("\n").map((l) => l.trim()).filter(Boolean).slice(0, 5);
+      const c1Fg = textOn(state.color1);
+      const c2Fg = textOn(state.color2);
+      const hSize = W > H ? 32 : (H > 1400 ? 46 : 42);
+
+      ctx.clearRect(0, 0, W, H);
+
+      if (caseObj.layout === "event_hero") {
+        if (state.photoImg) {
+          drawPhoto(ctx, state.photoImg, 0, 0, W, sceneH, state.fit);
+        } else {
+          drawDefaultBackdrop(ctx, 0, 0, W, sceneH);
+        }
+        ctx.fillStyle = "rgba(0,0,0,0.32)";
+        ctx.fillRect(0, 0, W, sceneH);
+
+        let y = Math.round(sceneH * 0.07);
+        if (badge.trim()) {
+          ctx.fillStyle = state.color2;
+          ctx.beginPath();
+          ctx.roundRect(48, y, Math.min(W * 0.52, 420), 42, 10);
+          ctx.fill();
+          ctx.fillStyle = c2Fg;
+          ctx.font = "900 20px system-ui, sans-serif";
+          ctx.textBaseline = "middle";
+          ctx.fillText(badge.toUpperCase(), 66, y + 21, 380);
+          y += 56;
+        }
+
+        ctx.font = `900 ${hSize}px system-ui, sans-serif`;
+        lines.forEach((line, i) => {
+          const isLast = i === lines.length - 1;
+          const tw = Math.min(ctx.measureText(line).width + 34, W * 0.66);
+          const bh = hSize + 14;
+          ctx.fillStyle = isLast ? state.color2 : "rgba(15, 23, 42, 0.84)";
+          ctx.beginPath();
+          ctx.roundRect(48, y, tw, bh, 10);
+          ctx.fill();
+          ctx.fillStyle = isLast ? c2Fg : "#ffffff";
+          ctx.textBaseline = "middle";
+          ctx.fillText(line, 65, y + bh / 2 + 1, tw - 34);
+          y += bh + 10;
+        });
+
+        if (sub.trim()) {
+          const bw = Math.min(W * 0.54, 540);
+          const wLines = wrapText(ctx, sub.trim(), bw - 34);
+          const bh = wLines.length * 32 + 24;
+          const bx = W - bw - 44;
+          const by = sceneH - 22 - bh;
+          ctx.fillStyle = "rgba(15, 23, 42, 0.8)";
+          ctx.beginPath();
+          ctx.roundRect(bx, by, bw, bh, 12);
+          ctx.fill();
+          ctx.fillStyle = "#ffffff";
+          ctx.font = `700 ${W > H ? 18 : 23}px system-ui, sans-serif`;
+          ctx.textBaseline = "top";
+          wLines.forEach((wl, idx) => ctx.fillText(wl, bx + 17, by + 12 + idx * 32));
+        }
+      } else if (caseObj.layout === "side_panel_benefits") {
+        if (state.photoImg) {
+          drawPhoto(ctx, state.photoImg, 0, 0, W, sceneH, state.fit);
+        } else {
+          drawDefaultBackdrop(ctx, 0, 0, W, sceneH);
+        }
+
+        // Panel lateral izquierdo inclinado en color de marca
+        const panelW = Math.round(W * 0.48);
+        ctx.fillStyle = state.color1;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(panelW + 65, 0);
+        ctx.lineTo(panelW - 25, sceneH);
+        ctx.lineTo(0, sceneH);
+        ctx.closePath();
+        ctx.fill();
+
+        let y = 42;
+        if (badge.trim()) {
+          ctx.fillStyle = state.color2;
+          ctx.font = "900 18px system-ui, sans-serif";
+          ctx.textBaseline = "top";
+          ctx.fillText(badge.toUpperCase(), 38, y, panelW - 20);
+          y += 34;
+        }
+
+        ctx.font = `950 ${W > H ? 27 : 36}px system-ui, sans-serif`;
+        lines.forEach((line, idx) => {
+          const isLast = idx === lines.length - 1;
+          ctx.fillStyle = isLast ? state.color2 : c1Fg;
+          ctx.textBaseline = "top";
+          ctx.fillText(line, 38, y, panelW - 10);
+          y += (W > H ? 34 : 44);
+        });
+
+        if (sub.trim()) {
+          ctx.fillStyle = c1Fg;
+          ctx.font = `600 ${W > H ? 16 : 21}px system-ui, sans-serif`;
+          wrapText(ctx, sub.trim(), panelW - 24).forEach((wl, idx) => {
+            ctx.fillText(wl, 38, y + 10 + idx * 27);
+          });
+        }
+
+        // 3 puntos / beneficios en la parte inferior izquierda del panel
+        const items = pts.slice(0, 3);
+        if (items.length) {
+          const itemW = Math.round((panelW - 40) / items.length);
+          const iy = sceneH - 96;
+          items.forEach((pt, idx) => {
+            const ix = 34 + idx * itemW;
+            ctx.fillStyle = state.color2;
+            ctx.beginPath();
+            ctx.arc(ix + 14, iy + 14, 12, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = c2Fg;
+            ctx.font = "900 14px system-ui, sans-serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText("✓", ix + 14, iy + 15);
+            ctx.textAlign = "left";
+
+            ctx.fillStyle = c1Fg;
+            ctx.font = "700 16px system-ui, sans-serif";
+            ctx.textBaseline = "top";
+            wrapText(ctx, pt, itemW - 12).slice(0, 2).forEach((wl, r) => {
+              ctx.fillText(wl, ix, iy + 32 + r * 20);
+            });
+          });
+        }
+      } else if (caseObj.layout === "product_callouts") {
+        const grad = ctx.createLinearGradient(0, 0, 0, sceneH);
+        grad.addColorStop(0, "#0b2e1a");
+        grad.addColorStop(1, state.color1);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, sceneH);
+
+        let y = 34;
+        if (badge.trim()) {
+          ctx.fillStyle = "rgba(255,255,255,0.14)";
+          ctx.beginPath();
+          ctx.roundRect(W / 2 - 190, y, 380, 34, 999);
+          ctx.fill();
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "800 16px system-ui, sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(badge.toUpperCase(), W / 2, y + 17, 350);
+          ctx.textAlign = "left";
+          y += 46;
+        }
+
+        ctx.font = `950 ${W > H ? 28 : 37}px system-ui, sans-serif`;
+        ctx.textAlign = "center";
+        lines.forEach((line, idx) => {
+          ctx.fillStyle = idx === lines.length - 1 ? state.color2 : "#ffffff";
+          ctx.textBaseline = "top";
+          ctx.fillText(line, W / 2, y, W - 120);
+          y += (W > H ? 34 : 44);
+        });
+        ctx.textAlign = "left";
+
+        // Producto / escena al centro
+        const prodW = Math.round(W * 0.34);
+        const prodH = Math.round(sceneH * 0.44);
+        const prodX = Math.round((W - prodW) / 2);
+        const prodY = Math.round(sceneH - prodH - 22);
+
+        if (state.photoImg) {
+          drawPhoto(ctx, state.photoImg, prodX, prodY, prodW, prodH, "contain");
+        } else {
+          ctx.fillStyle = "rgba(255,255,255,0.08)";
+          ctx.beginPath();
+          ctx.roundRect(prodX, prodY, prodW, prodH, 18);
+          ctx.fill();
+          ctx.fillStyle = "#e2e8f0";
+          ctx.font = "800 20px system-ui, sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText("TU PRODUCTO", prodX + prodW / 2, prodY + prodH / 2);
+          ctx.textAlign = "left";
+        }
+
+        // Callouts izquierda y derecha con líneas y puntos
+        const leftPts = pts.filter((_, i) => i % 2 === 0).slice(0, 2);
+        const rightPts = pts.filter((_, i) => i % 2 === 1).slice(0, 2);
+
+        leftPts.forEach((pt, idx) => {
+          const cy = prodY + 45 + idx * 115;
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(190, cy);
+          ctx.lineTo(prodX - 10, cy);
+          ctx.stroke();
+
+          ctx.fillStyle = state.color2;
+          ctx.beginPath();
+          ctx.arc(prodX - 10, cy, 7, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "800 19px system-ui, sans-serif";
+          ctx.textBaseline = "middle";
+          wrapText(ctx, pt, 175).slice(0, 2).forEach((wl, r) => {
+            ctx.fillText(wl, 36, cy - 10 + r * 22);
+          });
+        });
+
+        rightPts.forEach((pt, idx) => {
+          const cy = prodY + 45 + idx * 115;
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(prodX + prodW + 10, cy);
+          ctx.lineTo(W - 190, cy);
+          ctx.stroke();
+
+          ctx.fillStyle = state.color2;
+          ctx.beginPath();
+          ctx.arc(prodX + prodW + 10, cy, 7, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "800 19px system-ui, sans-serif";
+          ctx.textBaseline = "middle";
+          wrapText(ctx, pt, 175).slice(0, 2).forEach((wl, r) => {
+            ctx.fillText(wl, W - 180, cy - 10 + r * 22);
+          });
+        });
+      } else if (caseObj.layout === "howto_steps") {
+        ctx.fillStyle = "#f5f2eb";
+        ctx.fillRect(0, 0, W, sceneH);
+
+        if (state.photoImg) {
+          ctx.save();
+          ctx.globalAlpha = 0.22;
+          drawPhoto(ctx, state.photoImg, 0, 0, W, sceneH, "cover");
+          ctx.restore();
+        }
+
+        let y = 36;
+        if (badge.trim()) {
+          ctx.fillStyle = state.color1;
+          ctx.beginPath();
+          ctx.roundRect(W / 2 - 170, y, 340, 36, 999);
+          ctx.fill();
+          ctx.fillStyle = c1Fg;
+          ctx.font = "900 17px system-ui, sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(badge.toUpperCase(), W / 2, y + 18, 310);
+          ctx.textAlign = "left";
+          y += 50;
+        }
+
+        ctx.font = `950 ${W > H ? 27 : 35}px system-ui, sans-serif`;
+        ctx.textAlign = "center";
+        lines.forEach((line, idx) => {
+          ctx.fillStyle = idx === lines.length - 1 ? "#d6281c" : "#111315";
+          ctx.textBaseline = "top";
+          ctx.fillText(line, W / 2, y, W - 100);
+          y += (W > H ? 33 : 42);
+        });
+        ctx.textAlign = "left";
+
+        if (sub.trim()) {
+          ctx.fillStyle = "#44403c";
+          ctx.font = `600 ${W > H ? 17 : 21}px system-ui, sans-serif`;
+          ctx.textAlign = "center";
+          wrapText(ctx, sub.trim(), W - 140).slice(0, 2).forEach((wl, idx) => {
+            ctx.fillText(wl, W / 2, y + 8 + idx * 26);
+          });
+          ctx.textAlign = "left";
+          y += 56;
+        }
+
+        // Tarjetas de pasos / puntos
+        const stepList = pts.slice(0, 4);
+        const cols = stepList.length > 2 ? 2 : Math.max(1, stepList.length);
+        const gap = 18;
+        const cardW = Math.round((W - 96 - gap * (cols - 1)) / cols);
+        const cardH = Math.max(82, Math.round((sceneH - y - 28) / Math.ceil(stepList.length / cols) - gap));
+
+        stepList.forEach((pt, idx) => {
+          const r = Math.floor(idx / cols);
+          const c = idx % cols;
+          const cx = 48 + c * (cardW + gap);
+          const cy = y + r * (cardH + gap);
+
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath();
+          ctx.roundRect(cx, cy, cardW, cardH, 12);
+          ctx.fill();
+          ctx.strokeStyle = "#d6d0c4";
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+
+          ctx.fillStyle = state.color2;
+          ctx.beginPath();
+          ctx.arc(cx + 28, cy + cardH / 2, 18, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = c2Fg;
+          ctx.font = "900 17px system-ui, sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(String(idx + 1), cx + 28, cy + cardH / 2 + 1);
+          ctx.textAlign = "left";
+
+          ctx.fillStyle = "#111315";
+          ctx.font = "800 20px system-ui, sans-serif";
+          wrapText(ctx, pt, cardW - 72).slice(0, 2).forEach((wl, li) => {
+            ctx.fillText(wl, cx + 58, cy + cardH / 2 - 11 + li * 24);
+          });
+        });
+      } else if (caseObj.layout === "problem_solution") {
+        if (state.photoImg) {
+          drawPhoto(ctx, state.photoImg, 0, 0, W, sceneH, state.fit);
+        } else {
+          drawDefaultBackdrop(ctx, 0, 0, W, sceneH);
+        }
+        ctx.fillStyle = "rgba(17, 19, 21, 0.45)";
+        ctx.fillRect(0, 0, W, sceneH);
+
+        // Gancho de problema arriba
+        let y = 44;
+        if (badge.trim()) {
+          ctx.fillStyle = "#d6281c";
+          ctx.beginPath();
+          ctx.roundRect(48, y, 290, 36, 8);
+          ctx.fill();
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "900 17px system-ui, sans-serif";
+          ctx.textBaseline = "middle";
+          ctx.fillText(badge.toUpperCase(), 64, y + 18, 258);
+          y += 50;
+        }
+
+        ctx.font = `950 ${hSize}px system-ui, sans-serif`;
+        lines.forEach((line, idx) => {
+          const isAccent = idx === lines.length - 1;
+          const tw = Math.min(ctx.measureText(line).width + 32, W - 96);
+          const bh = hSize + 12;
+          ctx.fillStyle = isAccent ? state.color2 : "rgba(17, 19, 21, 0.86)";
+          ctx.beginPath();
+          ctx.roundRect(48, y, tw, bh, 10);
+          ctx.fill();
+          ctx.fillStyle = isAccent ? c2Fg : "#ffffff";
+          ctx.textBaseline = "middle";
+          ctx.fillText(line, 64, y + bh / 2 + 1, tw - 32);
+          y += bh + 10;
+        });
+
+        // Solución en tarjeta inferior sobre escena
+        const solW = Math.min(W - 96, 620);
+        const solLines = wrapText(ctx, sub.trim() || "Atención rápida y directa.", solW - 36);
+        const solH = solLines.length * 30 + (pts.length ? 54 : 26);
+        const solX = W - solW - 48;
+        const solY = sceneH - 22 - solH;
+
+        ctx.fillStyle = "rgba(17, 19, 21, 0.88)";
+        ctx.beginPath();
+        ctx.roundRect(solX, solY, solW, solH, 14);
+        ctx.fill();
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = `700 ${W > H ? 18 : 23}px system-ui, sans-serif`;
+        ctx.textBaseline = "top";
+        solLines.forEach((wl, idx) => ctx.fillText(wl, solX + 20, solY + 14 + idx * 30));
+
+        if (pts.length) {
+          const pillLine = pts.slice(0, 3).join("  ·  ");
+          ctx.fillStyle = state.color2;
+          ctx.font = "800 17px system-ui, sans-serif";
+          ctx.fillText(pillLine, solX + 20, solY + solH - 32, solW - 40);
+        }
+      } else {
+        // wide_banner
+        ctx.fillStyle = "#f5f2eb";
+        ctx.fillRect(0, 0, W, sceneH);
+
+        const leftW = Math.round(W * 0.56);
+        if (state.photoImg) {
+          drawPhoto(ctx, state.photoImg, leftW, 0, W - leftW, sceneH, state.fit);
+        } else {
+          drawDefaultBackdrop(ctx, leftW, 0, W - leftW, sceneH);
+        }
+
+        ctx.fillStyle = state.color1;
+        ctx.fillRect(0, 0, 10, sceneH);
+
+        let y = 36;
+        if (badge.trim()) {
+          ctx.fillStyle = "#d6281c";
+          ctx.font = "900 16px ui-monospace, SFMono-Regular, Menlo, monospace";
+          ctx.textBaseline = "top";
+          ctx.fillText(badge.toUpperCase(), 34, y, leftW - 50);
+          y += 30;
+        }
+
+        ctx.font = `950 ${W > H ? 30 : 38}px system-ui, sans-serif`;
+        lines.forEach((line, idx) => {
+          ctx.fillStyle = idx === lines.length - 1 ? "#d6281c" : "#111315";
+          ctx.textBaseline = "top";
+          ctx.fillText(line, 34, y, leftW - 50);
+          y += (W > H ? 36 : 46);
+        });
+
+        if (sub.trim()) {
+          ctx.fillStyle = "#44403c";
+          ctx.font = `600 ${W > H ? 17 : 21}px system-ui, sans-serif`;
+          wrapText(ctx, sub.trim(), leftW - 56).slice(0, 2).forEach((wl, idx) => {
+            ctx.fillText(wl, 34, y + 10 + idx * 26);
+          });
+        }
+      }
+
+      drawCurvedBrandFooter(ctx, W, H, footerH);
+    }
+
+    function filteredCases() {
+      const q = state.search.trim().toLowerCase();
+      return CASES.filter((c) => {
+        const pOk = state.filterPlatform === "Todos" || c.platforms.includes(state.filterPlatform);
+        const rOk = state.filterRubro === "Todos" || c.rubro === state.filterRubro;
+        const sOk = !q || c.name.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q) || c.rubro.toLowerCase().includes(q);
+        return pOk && rOk && sOk;
+      });
+    }
+
+    function renderPills() {
+      const pWrap = document.getElementById("platformPills");
+      pWrap.innerHTML = `<span class="pill-label">Red:</span>`;
+      [{ id: "Todos", label: "Todas" }, ...PLATFORMS].forEach((p) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = `pill-btn ${state.filterPlatform === p.id ? "active" : ""}`;
+        b.textContent = p.label;
+        b.addEventListener("click", () => {
+          state.filterPlatform = p.id;
+          renderPills();
+          renderCatalog();
+        });
+        pWrap.appendChild(b);
+      });
+
+      const rWrap = document.getElementById("rubroPills");
+      rWrap.innerHTML = `<span class="pill-label">Rubro:</span>`;
+      RUBROS.forEach((r) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = `pill-btn ${state.filterRubro === r ? "active" : ""}`;
+        b.textContent = r;
+        b.addEventListener("click", () => {
+          state.filterRubro = r;
+          renderPills();
+          renderCatalog();
+        });
+        rWrap.appendChild(b);
+      });
+    }
+
+    function renderCatalog() {
+      const list = filteredCases();
+      const grid = document.getElementById("catalogCardsGrid");
+      document.getElementById("catalogCountLabel").textContent = `${list.length} CASOS`;
+      grid.innerHTML = "";
+
+      const samplePlat = state.filterPlatform !== "Todos" ? getPlatform(state.filterPlatform) : PLATFORMS[0];
+
+      list.forEach((cObj) => {
+        const box = document.createElement("article");
+        box.className = "case-box";
+
+        const stage = document.createElement("div");
+        stage.className = "case-stage";
+
+        const thumb = document.createElement("canvas");
+        const scale = 360 / Math.max(samplePlat.width, samplePlat.height);
+        thumb.width = Math.round(samplePlat.width * scale);
+        thumb.height = Math.round(samplePlat.height * scale);
+        const tCtx = thumb.getContext("2d");
+        tCtx.save();
+        tCtx.scale(scale, scale);
+        renderCaseCanvas(tCtx, samplePlat.width, samplePlat.height, cObj, {
+          badge: cObj.badge,
+          headline: cObj.headline,
+          sub: cObj.sub,
+          points: cObj.points
+        });
+        tCtx.restore();
+        stage.appendChild(thumb);
+
+        const tags = cObj.platforms
+          .map((pid) => `<span class="fmt-chip">${getPlatform(pid).short}</span>`)
+          .join("");
+
+        const info = document.createElement("div");
+        info.className = "case-info";
+        info.innerHTML = `
+          <div>
+            <span class="case-num">CASO ${cObj.num} · ${cObj.rubro.toUpperCase()}</span>
+            <h2 class="case-heading">${cObj.name}</h2>
+            <p class="case-desc">${cObj.desc}</p>
+            <div class="format-badges">${tags}</div>
+          </div>
+          <button type="button" class="btn" style="width:100%; justify-content:center;">Personalizar este caso →</button>
+        `;
+
+        box.addEventListener("click", () => openEditor(cObj));
+        box.appendChild(stage);
+        box.appendChild(info);
+        grid.appendChild(box);
+      });
+    }
+
+    function fillEditorInputs() {
+      const sel = document.getElementById("platformSelect");
+      sel.innerHTML = "";
+      PLATFORMS.forEach((p) => {
+        const opt = document.createElement("option");
+        opt.value = p.id;
+        opt.textContent = `${p.label} (${p.width}×${p.height})`;
+        if (p.id === state.platformId) opt.selected = true;
+        sel.appendChild(opt);
+      });
+
+      document.getElementById("badgeInput").value = state.badge;
+      document.getElementById("headlineInput").value = state.headline;
+      document.getElementById("subInput").value = state.sub;
+      document.getElementById("pt1Input").value = state.pt1;
+      document.getElementById("pt2Input").value = state.pt2;
+      document.getElementById("pt3Input").value = state.pt3;
+      document.getElementById("pt4Input").value = state.pt4;
+      document.getElementById("fitSelect").value = state.fit;
+      document.getElementById("brandInput").value = state.brand;
+      document.getElementById("taglineInput").value = state.tagline;
+      document.getElementById("contact1Input").value = state.contact1;
+      document.getElementById("contact2Input").value = state.contact2;
+      document.getElementById("color1Input").value = state.color1;
+      document.getElementById("color2Input").value = state.color2;
+      document.getElementById("apiKeyInput").value = state.apiKey;
+    }
+
+    function openEditor(cObj) {
+      state.view = "editor";
+      state.caseId = cObj.id;
+      if (state.filterPlatform !== "Todos" && cObj.platforms.includes(state.filterPlatform)) {
+        state.platformId = state.filterPlatform;
+      } else if (!cObj.platforms.includes(state.platformId)) {
+        state.platformId = cObj.platforms[0];
+      }
+      state.badge = cObj.badge;
+      state.headline = cObj.headline;
+      state.sub = cObj.sub;
+      state.pt1 = cObj.points[0] || "";
+      state.pt2 = cObj.points[1] || "";
+      state.pt3 = cObj.points[2] || "";
+      state.pt4 = cObj.points[3] || "";
+
+      document.getElementById("catalogSection").classList.add("hidden");
+      document.getElementById("catalogHeaderActions").classList.add("hidden");
+      document.getElementById("editorSection").classList.remove("hidden");
+      document.getElementById("editorHeaderActions").classList.remove("hidden");
+
+      fillEditorInputs();
+      renderMain();
+    }
+
+    function backToCatalog() {
+      state.view = "catalog";
+      document.getElementById("editorSection").classList.add("hidden");
+      document.getElementById("editorHeaderActions").classList.add("hidden");
+      document.getElementById("catalogSection").classList.remove("hidden");
+      document.getElementById("catalogHeaderActions").classList.remove("hidden");
+      renderCatalog();
+    }
+
+    function renderMain() {
+      const plat = getPlatform(state.platformId);
+      const cObj = getCase(state.caseId);
+      mainCanvas.width = plat.width;
+      mainCanvas.height = plat.height;
+
+      document.getElementById("stageTitle").textContent = `CASO ${cObj.num} · ${cObj.name.toUpperCase()}`;
+      document.getElementById("stageDim").textContent = `${plat.label.toUpperCase()} (${plat.width}×${plat.height})`;
+
+      renderCaseCanvas(mainCtx, plat.width, plat.height, cObj);
+    }
+
+    async function runAiCopy() {
+      const fb = document.getElementById("feedbackText");
+      const topic = document.getElementById("topicInput").value.trim();
+      const key = state.apiKey.trim();
+      const cObj = getCase(state.caseId);
+
+      if (!key) {
+        fb.textContent = "Ingresa tu Gemini API Key.";
+        return;
+      }
+      if (!topic) {
+        fb.textContent = "Escribe el tema de la publicación.";
+        return;
+      }
+
+      fb.textContent = "Generando copy...";
+      try {
+        const prompt = `Genera texto para una publicación de "${state.brand}" en el caso "${cObj.name}" (${cObj.rubro}) sobre: "${topic}".
+Responde EXCLUSIVAMENTE en JSON válido:
+{"badge":"ETIQUETA CORTA","lines":["LINEA 1","LINEA 2","LINEA 3"],"sub":"Frase breve de hasta 16 palabras.","points":["Punto 1","Punto 2","Punto 3"]}`;
+
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+          }
+        );
+        const data = await res.json();
+        const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        const parsed = JSON.parse(raw.replace(/```json|```/g, "").trim());
+
+        if (parsed.badge) {
+          state.badge = parsed.badge;
+          document.getElementById("badgeInput").value = parsed.badge;
+        }
+        if (Array.isArray(parsed.lines)) {
+          state.headline = parsed.lines.join("\n");
+          document.getElementById("headlineInput").value = state.headline;
+        }
+        if (parsed.sub) {
+          state.sub = parsed.sub;
+          document.getElementById("subInput").value = parsed.sub;
+        }
+        if (Array.isArray(parsed.points)) {
+          state.pt1 = parsed.points[0] || state.pt1;
+          state.pt2 = parsed.points[1] || state.pt2;
+          state.pt3 = parsed.points[2] || state.pt3;
+          document.getElementById("pt1Input").value = state.pt1;
+          document.getElementById("pt2Input").value = state.pt2;
+          document.getElementById("pt3Input").value = state.pt3;
+        }
+        fb.textContent = "Copy aplicado.";
+        renderMain();
+      } catch (e) {
+        fb.textContent = "Error al consultar Gemini.";
+      }
+    }
+
+    function bindEvents() {
+      document.getElementById("searchInput").addEventListener("input", (e) => {
+        state.search = e.target.value;
+        renderCatalog();
+      });
+
+      document.getElementById("btnBackToCatalog").addEventListener("click", backToCatalog);
+
+      document.getElementById("platformSelect").addEventListener("change", (e) => {
+        state.platformId = e.target.value;
+        renderMain();
+      });
+
+      const bindings = [
+        { id: "badgeInput", prop: "badge", save: false },
+        { id: "headlineInput", prop: "headline", save: false },
+        { id: "subInput", prop: "sub", save: false },
+        { id: "pt1Input", prop: "pt1", save: false },
+        { id: "pt2Input", prop: "pt2", save: false },
+        { id: "pt3Input", prop: "pt3", save: false },
+        { id: "pt4Input", prop: "pt4", save: false },
+        { id: "fitSelect", prop: "fit", save: true },
+        { id: "brandInput", prop: "brand", save: true },
+        { id: "taglineInput", prop: "tagline", save: true },
+        { id: "contact1Input", prop: "contact1", save: true },
+        { id: "contact2Input", prop: "contact2", save: true },
+        { id: "color1Input", prop: "color1", save: true },
+        { id: "color2Input", prop: "color2", save: true },
+        { id: "apiKeyInput", prop: "apiKey", save: true }
+      ];
+
+      bindings.forEach(({ id, prop, save }) => {
+        document.getElementById(id).addEventListener("input", (e) => {
+          state[prop] = e.target.value;
+          if (save) saveLocal();
+          renderMain();
+        });
+      });
+
+      document.getElementById("logoFile").addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const r = new FileReader();
+        r.onload = () => {
+          const img = new Image();
+          img.onload = () => { state.logoImg = img; renderMain(); };
+          img.src = r.result;
+        };
+        r.readAsDataURL(file);
+      });
+
+      document.getElementById("photoFile").addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const r = new FileReader();
+        r.onload = () => {
+          const img = new Image();
+          img.onload = () => { state.photoImg = img; renderMain(); };
+          img.src = r.result;
+        };
+        r.readAsDataURL(file);
+      });
+
+      document.getElementById("btnClearPhoto").addEventListener("click", () => {
+        state.photoImg = null;
+        document.getElementById("photoFile").value = "";
+        renderMain();
+      });
+
+      document.getElementById("btnExportPng").addEventListener("click", () => {
+        const plat = getPlatform(state.platformId);
+        const slug = (state.brand || "pieza").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+        const a = document.createElement("a");
+        a.download = `${slug}-${state.caseId}-${plat.width}x${plat.height}.png`;
+        a.href = mainCanvas.toDataURL("image/png");
+        a.click();
+      });
+
+      document.getElementById("btnAiCopy").addEventListener("click", runAiCopy);
+    }
+
+    loadLocal();
+    bindEvents();
+    renderPills();
+    renderCatalog();
+  </script>
+</body>
+</html>
